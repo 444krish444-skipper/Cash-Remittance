@@ -67,6 +67,7 @@ import 'package:budget/struct/linkHighlighter.dart';
 import 'package:budget/widgets/listItem.dart';
 import 'package:budget/widgets/outlinedButtonStacked.dart';
 import 'package:budget/widgets/tappableTextEntry.dart';
+import 'denominationCalculator.dart';
 
 //TODO
 //only show the tags that correspond to selected category
@@ -136,6 +137,7 @@ class _AddTransactionPageState extends State<AddTransactionPage>
   TransactionCategory? selectedSubCategory;
   double? selectedAmount;
   String? selectedAmountCalculation;
+  Map<String, int> denominationQuantities = {};
   String? selectedTitle;
   TransactionSpecialType? selectedType = null;
   DateTime selectedDate = DateTime.now();
@@ -955,7 +957,49 @@ class _AddTransactionPageState extends State<AddTransactionPage>
         title: "enter-amount".tr(),
         hasPadding: false,
         underTitleSpace: false,
-        child: SelectAmount(
+        child: Column(
+  children: [
+    TextButton.icon(
+      onPressed: () async {
+        final total = await showDialog<Map<String, int>>(
+          context: context,
+          builder: (_) =>
+              DenominationCalculator(
+  initialQuantities: denominationQuantities,
+),
+        );
+
+        if (total != null) {
+  denominationQuantities = total;
+
+  int amount = 0;
+
+  for (final entry in total.entries) {
+    int denomination =
+        int.parse(entry.key.substring(1));
+
+    amount += denomination * entry.value;
+  }
+
+  setSelectedAmount(
+    amount.toDouble(),
+    amount.toString(),
+  );
+
+          // Reopen the amount popup to refresh
+          // the displayed amount.
+          popRoute(context);
+          selectAmountPopup(
+            next: next,
+            nextLabel: nextLabel,
+          );
+        }
+      },
+      icon: const Icon(Icons.calculate),
+      label: const Text('Denomination Calculator'),
+    ),
+    Expanded(
+      child: SelectAmount(
           enableWalletPicker: true,
           selectedWalletPk: selectedWalletPk,
           setSelectedWalletPk: setSelectedWalletPk,
@@ -972,8 +1016,11 @@ class _AddTransactionPageState extends State<AddTransactionPage>
               () async {
                 popRoute(context);
               },
-          nextLabel: nextLabel ?? "set-amount".tr(),
-        ),
+                    nextLabel: nextLabel ?? "set-amount".tr(),
+      ),
+    ),
+  ],
+),
       ),
     );
   }

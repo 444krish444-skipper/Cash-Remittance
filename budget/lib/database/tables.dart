@@ -26,7 +26,7 @@ import 'package:budget/pages/activityPage.dart';
 import 'package:flutter/material.dart' show RangeValues;
 part 'tables.g.dart';
 
-int schemaVersionGlobal = 46;
+int schemaVersionGlobal = 47;
 
 // To update and migrate the database, check the README
 
@@ -278,7 +278,8 @@ class Transactions extends Table {
       .withDefault(const Constant(null))
       .nullable()();
   TextColumn get name => text().withLength(max: NAME_LIMIT)();
-  RealColumn get amount => real()();
+  RealColumn get amount => real()()
+    TextColumn get denominations => text().nullable()();
   TextColumn get note => text().withLength(max: NOTE_LIMIT)();
   TextColumn get categoryFk => text().references(Categories, #categoryPk)();
   TextColumn get subCategoryFk => text()

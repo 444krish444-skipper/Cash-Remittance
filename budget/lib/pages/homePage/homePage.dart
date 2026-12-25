@@ -40,6 +40,7 @@ import 'package:budget/widgets/util/rightSideClipper.dart';
 import 'package:flutter/services.dart';
 import 'package:budget/widgets/util/checkWidgetLaunch.dart';
 import 'package:flutter/foundation.dart';
+import 'cashVanDashboard.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -258,6 +259,7 @@ class HomePageState extends State<HomePage> with TickerProviderStateMixin {
                   controller: _scrollController,
                   children: [
                     PreviewDemoWarning(),
+                    const CashVanDashboard(),
                     if (useSmallBanner) SizedBox(height: 13),
                     Row(
                       mainAxisSize: MainAxisSize.min,
