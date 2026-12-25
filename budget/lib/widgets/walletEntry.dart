@@ -161,12 +161,12 @@ class WalletEntryRow extends StatelessWidget {
               wallet: null,
               initialSearchFilters: SearchFilters(
                 walletPks: Provider.of<AllWallets>(context)
-                    .list
-                    ..where((wallet) =>
-    wallet.currency != null &&
-    wallet.currency == walletWithDetails.wallet.currency)
-                    .map((e) => e.walletPk)
-                    .toList(),
+    .list
+    .where((wallet) =>
+        wallet.currency != null &&
+        wallet.currency == walletWithDetails.wallet.currency)
+    .map((wallet) => wallet.walletPk)
+    .toList(),
               ),
             )
           : WatchedWalletDetailsPage(
