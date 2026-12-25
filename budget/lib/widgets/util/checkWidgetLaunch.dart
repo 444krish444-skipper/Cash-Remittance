@@ -175,11 +175,11 @@ class RenderHomePageWidgetsState extends State<RenderHomePageWidgets> {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<TransactionWallet>>(
+    return StreamBuilder(
       stream: database.getAllPinnedWallets(HomePageWidgetDisplay.NetWorth).$1,
       builder: (context, snapshot) {
         List<String>? walletPks =
-            (snapshot.data ?? []).map((item) => item.walletPk).toList();
+    snapshot.data?.map((item) => item.walletPk).toList() ?? [];
         if (walletPks.length <= 0 ||
             appStateSettings["netWorthAllWallets"] == true) walletPks = null;
         return Container(
