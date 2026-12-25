@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class DenominationCalculator extends StatefulWidget {
-  constfinal Map<String, int> initialQuantities;
+  final Map<String, int> initialQuantities;
 
-const DenominationCalculator({
-  super.key,
-  this.initialQuantities = const {},
-}); DenominationCalculator({super.key});
+  const DenominationCalculator({
+    super.key,
+    this.initialQuantities = const {},
+  });
 
   @override
   State<DenominationCalculator> createState() =>
@@ -17,13 +17,14 @@ class _DenominationCalculatorState
     extends State<DenominationCalculator> {
   final notes = [500, 200, 100, 50, 20, 10, 5];
   final coins = [20, 10, 5, 2, 1];
-late Map<String, int> quantities;
 
-@override
-void initState() {
-  super.initState();
-  quantities = Map.from(widget.initialQuantities);
-}
+  late Map<String, int> quantities;
+
+  @override
+  void initState() {
+    super.initState();
+    quantities = Map.from(widget.initialQuantities);
+  }
 
   int get total {
     int amount = 0;
@@ -51,16 +52,13 @@ void initState() {
       ),
       child: Row(
         children: [
-          SizedBox(
-            width: 80,
-            child: Text('₹$value'),
-          ),
+          SizedBox(width: 80, child: Text('₹$value')),
           const Text('×'),
           const SizedBox(width: 12),
           SizedBox(
             width: 100,
             child: TextFormField(
-              initialValue: quantities[key]?.toString(),
+              initialValue: quantities[key]?.toString() ?? '',
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
                 hintText: 'Qty',
@@ -68,8 +66,7 @@ void initState() {
               ),
               onChanged: (value) {
                 setState(() {
-                  quantities[key] =
-                      int.tryParse(value) ?? 0;
+                  quantities[key] = int.tryParse(value) ?? 0;
                 });
               },
             ),
@@ -95,31 +92,22 @@ void initState() {
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'NOTES',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
               for (final value in notes)
                 denominationRow(value, 'N'),
-
               const SizedBox(height: 16),
-
               const Text(
                 'COINS',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
               for (final value in coins)
                 denominationRow(value, 'C'),
-
               const Divider(),
-
               Text(
                 'Total: ₹$total',
                 style: const TextStyle(
@@ -137,11 +125,10 @@ void initState() {
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed: () =>
-              Navigator.pop(
-  context,
-  Map<String, int>.from(quantities),
-);
+          onPressed: () => Navigator.pop(
+            context,
+            Map<String, int>.from(quantities),
+          ),
           child: const Text('Use Amount'),
         ),
       ],
