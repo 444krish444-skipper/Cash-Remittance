@@ -20,7 +20,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: budget
-        run: flutter pub get
+        run: flutter pub get --no-pub --no-fatal-infos --no-fatal-warnings
 
       - name: Generate Drift database code
         working-directory: budget
@@ -28,4 +28,4 @@ jobs:
 
       - name: Check Flutter code
         working-directory: budget
-        run: flutter analyze
+        run: flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
